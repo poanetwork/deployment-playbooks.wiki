@@ -87,7 +87,17 @@ function ml(title, link) {
 
 // auto-generated link
 function al(title, fname) {
-    return ml(title, (fname || './') + '#' + title.toLowerCase().replace(/\s+/g, '-'));
+    if (!fname) {
+        fname = '';
+    }
+    else if (!fname.startsWith('http://') && !fname.startsWith('https://')) {
+        fname = './' + fname;
+    }
+    if (fname.endsWith('.md')) {
+        fname = fname.substr(0, fname.length-3);
+    }
+    var link = fname + '#' + title.toLowerCase().replace(/\s+/g, '-');
+    return ml(title, link);
 }
 
 // sort strings case-independantly
