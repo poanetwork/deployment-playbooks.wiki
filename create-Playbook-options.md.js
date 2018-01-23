@@ -87,7 +87,7 @@ function ml(title, link) {
 
 // auto-generated link
 function al(title, fname) {
-    return ml(title, (fname || '') + '#' + title.toLowerCase().replace(/\s+/g, '-'));
+    return ml(title, (fname || './') + '#' + title.toLowerCase().replace(/\s+/g, '-'));
 }
 
 // sort strings case-independantly

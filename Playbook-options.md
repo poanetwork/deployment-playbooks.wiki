@@ -1,7 +1,7 @@
 ## Table of contents
 * [All options at once (unsorted)](Playbook-options-RAW.md)
-* [ABC list](#abc-list)
-* [Grouped by roles](#grouped-by-roles)
+* [ABC list](./#abc-list)
+* [Grouped by roles](./#grouped-by-roles)
 
 ## ABC list
 * [access_key](Playbook-options-RAW.md#access_key)
