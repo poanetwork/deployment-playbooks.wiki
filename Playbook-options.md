@@ -1,9 +1,9 @@
-## Table of contents
-* [All options at once (unsorted)](Playbook-options-RAW.md)
+# Table of contents
+* [All options at once (unsorted)](Playbook-options-RAW)
 * [ABC list](#abc-list)
 * [Grouped by roles](#grouped-by-roles)
 
-## ABC list
+### ABC list
 * [access_key](./Playbook-options-RAW#access_key)
 * [awskeypair_name](./Playbook-options-RAW#awskeypair_name)
 * [image](./Playbook-options-RAW#image)
@@ -18,7 +18,7 @@
 * [secret_key](./Playbook-options-RAW#secret_key)
 * [vpc_subnet_id](./Playbook-options-RAW#vpc_subnet_id)
 
-## Grouped by roles
+### Grouped by roles
 * all
   - [access_key](./Playbook-options-RAW#access_key)
   - [awskeypair_name](./Playbook-options-RAW#awskeypair_name)
