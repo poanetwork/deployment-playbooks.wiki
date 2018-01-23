@@ -1,3 +1,5 @@
 [Home](Home)
 * [Ansible installation](Ansible-installation)
+* [AWS cli configuration](AWS-cli-configuration)
 * [Playbook options](Playbook-options)
+* [FAQ](FAQ)
