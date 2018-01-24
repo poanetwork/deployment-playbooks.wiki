@@ -1,4 +1,4 @@
-const RAWFILE_NAME = process.env.RAWFILE_NAME || `Playbook-options-RAW.md`;
+const RAWFILE_NAME = process.env.RAWFILE_NAME || `Playbook-options-ALL.md`;
 const OUTFILE_NAME = process.env.OUTFILE_NAME || 'Playbook-options.md';
 
 const DEBUG = process.env.DEBUG || 0;

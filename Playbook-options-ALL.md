@@ -1,0 +1,261 @@
+### access_key
+* roles: `all`
+* description: AWS Access Key Id
+
+### secret_key
+* roles: `all`
+* description: AWS Secret Access Key
+
+### awskeypair_name
+* roles: `all`
+* description: AWS Keypair name
+
+### image
+* roles: `all`
+* description: AWS Image ID (AMI)
+* notes: full list available at https://cloud-images.ubuntu.com/locator/ec2/
+should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
+
+### region
+* roles: `all`
+* description: AWS Region
+
+### vpc_subnet_id
+* roles: `all`
+* description: AWS VPC Subnet ID
+* notes: Run: aws ec2 describe-subnets and find "AvailabilityZone". With related "SubnetId": "subnet-XXXXXX"
+
+### NODE_FULLNAME
+* roles: `bootnode`, `moc`, `validator`
+* description: Node's descriptive name
+* notes: Publicly visible in netstats
+
+### NODE_ADMIN_EMAIL
+* roles: `bootnode`, `moc`, `validator`
+* description: Node owner's email
+* notes: Publicly visible in netstats
+
+### NETSTATS_SERVER
+* roles: `bootnode`, `moc`, `validator`
+* description: URL of netstats server
+* notes: Should be provided to users by Master of Ceremony
+
+### NETSTATS_SECRET
+* roles: `bootnode`, `moc`, `validator`, `netstats`
+* description: Secret code to join netstats
+* notes: For `netstats` role this option _sets_ the password of the netstats. Master of Ceremony later provides it to other nodes.
+
+### MINING_KEYFILE
+* roles: `validator`
+* description: Validator's mining keyfile content (json string)
+* notes: _Content_ of the keyfile should be provided, not path to the file
+
+### MINING_ADDRESS
+* roles: `validator`
+* description: Validator's mining key address
+* notes: Hex-encoded address, including `0x` prefix
+
+### MINING_KEYPASS
+* roles: `validator`
+* description: Validator's mining key password
+
+### MAIN_REPO_FETCH
+* roles: `all`
+* description: github account from which all repositories will be downloaded
+
+### GENESIS_BRANCH
+* roles: `all`
+* description: github branch that store genesis file (aka genesis.json, spec.json, chain.json, ...)
+
+### GENESIS_NETWORK_NAME
+* roles: `all`
+* description: `NetworkName` as specified in genesis file
+
+### MOC_ADDRESS
+* roles: `all`
+* description: Master of Ceremony's account address
+* notes: Hex-encoded address, including `0x` prefix. For `moc` role it is used as mining key, for other nodes is used in other scripts.
+
+### MOC_KEYPASS
+* roles: `moc`
+* description: Master of Ceremony's account password
+
+### MOC_KEYFILE
+* roles: `moc`
+* description: Master of Ceremony's account keyfile
+
+### SCRIPTS_MOC_BRANCH
+* roles: `moc`
+* description: branch of https://github.com/poanetwork/poa-scripts-moc to use
+
+### SCRIPTS_VALIDATOR_BRANCH
+* roles: `validator`
+* description: branch of https://github.com/poanetwork/poa-scripts-validator to use
+
+### BLK_GAS_LIMIT
+* roles: `moc`, `validator`
+* description: block gas limit
+
+### NODE_PWD
+* roles: `validator`, `moc`
+* descrition: name of the file to store password
+
+### NODE_SOURCE_DEB
+* roles: `all`
+* description: url of the nodejs deb package to use, most importantly - version number
+
+### PARITY_BIN_LOC
+* roles: `all`
+* description: url of the parity binary file to use, most importantly - version number
+
+### bootnode_instance_type
+* roles: `bootnode`
+* description: AWS instance type
+
+### bootnode_instance_name
+* roles: `bootnode`
+* description: AWS instance name
+
+### bootnode_count_instances
+* roles: `bootnode`
+* description: number of instances to create
+
+### bootnode_security_group
+* roles: `bootnode`
+* description: security group name
+
+### bootnode_archive
+* roles: `bootnode`
+* values: `"on"`/`"off"`
+* description: should this node be created with additional parameters to work as archive
+
+### netstat_instance_type
+* roles: `netstats`
+* description: AWS instance type
+
+### netstat_instance_name
+* roles: `netstats`
+* description: AWS instance name
+
+### netstat_count_instances
+* roles: `netstats`
+* description: number of instances to create
+
+### netstat_security_group
+* roles: `netstats`
+* description: security group name
+
+### validator_instance_type
+* roles: `validator`
+* description: AWS instance type
+
+### validator_instance_name
+* roles: `validator`
+* description: AWS instance name
+
+### validator_count_instances
+* roles: `validator`
+* description: number of instances to create
+
+### validator_security_group
+* roles: `validator`
+* description: security group name
+
+### validator_archive
+* roles: `validator`
+* values: `"on"`/`"off"`
+* description: should this node be created with additional parameters to work as archive
+
+### moc_instance_type
+* roles: `moc`
+* description: AWS instance type
+
+### moc_instance_name
+* roles: `moc`
+* description: AWS instance name
+
+### moc_count_instances
+* roles: `moc`
+* description: number of instances to create
+
+### moc_security_group
+* roles: `moc`
+* description: security group name
+
+### moc_archive
+* roles: `moc`
+* possible values: `"on"`/`"off"`
+* description: should this node be created with additional parameters to work as archive
+
+### explorer_instance_type
+* roles: `explorer`
+* description: AWS instance type
+
+### explorer_instance_name
+* roles: `explorer`
+* description: AWS instance name
+
+### explorer_count_instances
+* roles: `explorer`
+* description: number of instances to create
+
+### explorer_security_group
+* roles: `explorer`
+* description: security group name
+
+### allow_bootnode_ssh
+* roles: `bootnode`
+* description: keep port 22 opened to allow ssh access
+
+### allow_bootnode_p2p
+* roles: `bootnode`
+* description: keep port 30303 opened to allow peer discovery
+
+### allow_bootnode_rpc
+* roles: `bootnode`
+* description: keep port 8545 opened to allow rpc on this port
+
+### associate_bootnode_elastic_ip
+* roles: `bootnode`
+* values: `true/false`
+* description: configure AWS elastic IP for this node
+
+### allow_explorer_ssh
+* roles: `bootnode`
+* description: keep port 22 opened to allow ssh access
+
+### allow_explorer_p2p
+* roles: `bootnode`
+* description: keep port 30303 opened to allow peer discovery
+
+### allow_explorer_http
+* roles: `bootnode`
+* description: keep port 3000 opened to allow http access on this port
+
+### allow_moc_ssh: true
+* roles: `bootnode`
+* description: keep port 22 opened to allow ssh access
+
+### allow_moc_p2p: true
+* roles: `bootnode`
+* description: keep port 30303 opened to allow peer discovery
+
+### allow_netstat_ssh: true
+* roles: `bootnode`
+* description: keep port 22 opened to allow ssh access
+
+### allow_netstat_http: true
+* roles: `bootnode`
+* description: keep port 3000 opened to allow http access on this port 
+
+### allow_validator_ssh: true
+* roles: `bootnode`
+* description: keep port 22 opened to allow ssh access
+
+### allow_validator_p2p: true
+* roles: `bootnode`
+* description: keep port 30303 opened to allow peer discovery
+
+### associate_validator_elastic_ip: false
+* roles: `bootnode`
+* description: configure AWS elastic IP for this node
