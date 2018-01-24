@@ -232,30 +232,30 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 * roles: `bootnode`
 * description: keep port 3000 opened to allow http access on this port
 
-### allow_moc_ssh: true
+### allow_moc_ssh
 * roles: `bootnode`
 * description: keep port 22 opened to allow ssh access
 
-### allow_moc_p2p: true
+### allow_moc_p2p
 * roles: `bootnode`
 * description: keep port 30303 opened to allow peer discovery
 
-### allow_netstat_ssh: true
+### allow_netstat_ssh
 * roles: `bootnode`
 * description: keep port 22 opened to allow ssh access
 
-### allow_netstat_http: true
+### allow_netstat_http
 * roles: `bootnode`
 * description: keep port 3000 opened to allow http access on this port 
 
-### allow_validator_ssh: true
+### allow_validator_ssh
 * roles: `bootnode`
 * description: keep port 22 opened to allow ssh access
 
-### allow_validator_p2p: true
+### allow_validator_p2p
 * roles: `bootnode`
 * description: keep port 30303 opened to allow peer discovery
 
-### associate_validator_elastic_ip: false
+### associate_validator_elastic_ip
 * roles: `bootnode`
 * description: configure AWS elastic IP for this node
