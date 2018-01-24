@@ -1,149 +1,413 @@
 # Table of contents
-* [All options at once (unsorted)](Playbook-options-ALL)
+* [All options at once](undefined)
 * [ABC list](#abc-list)
 * [Grouped by roles](#grouped-by-roles)
 
-### ABC list
-* [access_key](./Playbook-options-ALL#access_key)
-* [allow_bootnode_p2p](./Playbook-options-ALL#allow_bootnode_p2p)
-* [allow_bootnode_rpc](./Playbook-options-ALL#allow_bootnode_rpc)
-* [allow_bootnode_ssh](./Playbook-options-ALL#allow_bootnode_ssh)
-* [allow_explorer_http](./Playbook-options-ALL#allow_explorer_http)
-* [allow_explorer_p2p](./Playbook-options-ALL#allow_explorer_p2p)
-* [allow_explorer_ssh](./Playbook-options-ALL#allow_explorer_ssh)
-* [allow_moc_p2p: true](./Playbook-options-ALL#allow_moc_p2p:-true)
-* [allow_moc_ssh: true](./Playbook-options-ALL#allow_moc_ssh:-true)
-* [allow_netstat_http: true](./Playbook-options-ALL#allow_netstat_http:-true)
-* [allow_netstat_ssh: true](./Playbook-options-ALL#allow_netstat_ssh:-true)
-* [allow_validator_p2p: true](./Playbook-options-ALL#allow_validator_p2p:-true)
-* [allow_validator_ssh: true](./Playbook-options-ALL#allow_validator_ssh:-true)
-* [associate_bootnode_elastic_ip](./Playbook-options-ALL#associate_bootnode_elastic_ip)
-* [associate_validator_elastic_ip: false](./Playbook-options-ALL#associate_validator_elastic_ip:-false)
-* [awskeypair_name](./Playbook-options-ALL#awskeypair_name)
-* [BLK_GAS_LIMIT](./Playbook-options-ALL#blk_gas_limit)
-* [bootnode_archive](./Playbook-options-ALL#bootnode_archive)
-* [bootnode_count_instances](./Playbook-options-ALL#bootnode_count_instances)
-* [bootnode_instance_name](./Playbook-options-ALL#bootnode_instance_name)
-* [bootnode_instance_type](./Playbook-options-ALL#bootnode_instance_type)
-* [bootnode_security_group](./Playbook-options-ALL#bootnode_security_group)
-* [explorer_count_instances](./Playbook-options-ALL#explorer_count_instances)
-* [explorer_instance_name](./Playbook-options-ALL#explorer_instance_name)
-* [explorer_instance_type](./Playbook-options-ALL#explorer_instance_type)
-* [explorer_security_group](./Playbook-options-ALL#explorer_security_group)
-* [GENESIS_BRANCH](./Playbook-options-ALL#genesis_branch)
-* [GENESIS_NETWORK_NAME](./Playbook-options-ALL#genesis_network_name)
-* [image](./Playbook-options-ALL#image)
-* [MAIN_REPO_FETCH](./Playbook-options-ALL#main_repo_fetch)
-* [MINING_ADDRESS](./Playbook-options-ALL#mining_address)
-* [MINING_KEYFILE](./Playbook-options-ALL#mining_keyfile)
-* [MINING_KEYPASS](./Playbook-options-ALL#mining_keypass)
-* [MOC_ADDRESS](./Playbook-options-ALL#moc_address)
-* [moc_archive](./Playbook-options-ALL#moc_archive)
-* [moc_count_instances](./Playbook-options-ALL#moc_count_instances)
-* [moc_instance_name](./Playbook-options-ALL#moc_instance_name)
-* [moc_instance_type](./Playbook-options-ALL#moc_instance_type)
-* [MOC_KEYFILE](./Playbook-options-ALL#moc_keyfile)
-* [MOC_KEYPASS](./Playbook-options-ALL#moc_keypass)
-* [moc_security_group](./Playbook-options-ALL#moc_security_group)
-* [netstat_count_instances](./Playbook-options-ALL#netstat_count_instances)
-* [netstat_instance_name](./Playbook-options-ALL#netstat_instance_name)
-* [netstat_instance_type](./Playbook-options-ALL#netstat_instance_type)
-* [netstat_security_group](./Playbook-options-ALL#netstat_security_group)
-* [NETSTATS_SECRET](./Playbook-options-ALL#netstats_secret)
-* [NETSTATS_SERVER](./Playbook-options-ALL#netstats_server)
-* [NODE_ADMIN_EMAIL](./Playbook-options-ALL#node_admin_email)
-* [NODE_FULLNAME](./Playbook-options-ALL#node_fullname)
-* [NODE_PWD](./Playbook-options-ALL#node_pwd)
-* [NODE_SOURCE_DEB](./Playbook-options-ALL#node_source_deb)
-* [PARITY_BIN_LOC](./Playbook-options-ALL#parity_bin_loc)
-* [region](./Playbook-options-ALL#region)
-* [SCRIPTS_MOC_BRANCH](./Playbook-options-ALL#scripts_moc_branch)
-* [SCRIPTS_VALIDATOR_BRANCH](./Playbook-options-ALL#scripts_validator_branch)
-* [secret_key](./Playbook-options-ALL#secret_key)
-* [validator_archive](./Playbook-options-ALL#validator_archive)
-* [validator_count_instances](./Playbook-options-ALL#validator_count_instances)
-* [validator_instance_name](./Playbook-options-ALL#validator_instance_name)
-* [validator_instance_type](./Playbook-options-ALL#validator_instance_type)
-* [validator_security_group](./Playbook-options-ALL#validator_security_group)
-* [vpc_subnet_id](./Playbook-options-ALL#vpc_subnet_id)
+## All options at once
+### access_key
+* roles: `all`
+* description: AWS Access Key Id
 
-### Grouped by roles
+### secret_key
+* roles: `all`
+* description: AWS Secret Access Key
+
+### awskeypair_name
+* roles: `all`
+* description: AWS Keypair name
+
+### image
+* roles: `all`
+* description: AWS Image ID (AMI)
+* notes: full list available at https://cloud-images.ubuntu.com/locator/ec2/
+should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
+
+### region
+* roles: `all`
+* description: AWS Region
+
+### vpc_subnet_id
+* roles: `all`
+* description: AWS VPC Subnet ID
+* notes: Run: aws ec2 describe-subnets and find "AvailabilityZone". With related "SubnetId": "subnet-XXXXXX"
+
+### NODE_FULLNAME
+* roles: `bootnode`, `moc`, `validator`
+* description: Node's descriptive name
+* notes: Publicly visible in netstats
+
+### NODE_ADMIN_EMAIL
+* roles: `bootnode`, `moc`, `validator`
+* description: Node owner's email
+* notes: Publicly visible in netstats
+
+### NETSTATS_SERVER
+* roles: `bootnode`, `moc`, `validator`
+* description: URL of netstats server
+* notes: Should be provided to users by Master of Ceremony
+
+### NETSTATS_SECRET
+* roles: `bootnode`, `moc`, `validator`, `netstats`
+* description: Secret code to join netstats
+* notes: For `netstats` role this option _sets_ the password of the netstats. Master of Ceremony later provides it to other nodes.
+
+### MINING_KEYFILE
+* roles: `validator`
+* description: Validator's mining keyfile content (json string)
+* notes: _Content_ of the keyfile should be provided, not path to the file
+
+### MINING_ADDRESS
+* roles: `validator`
+* description: Validator's mining key address
+* notes: Hex-encoded address, including `0x` prefix
+
+### MINING_KEYPASS
+* roles: `validator`
+* description: Validator's mining key password
+
+### MAIN_REPO_FETCH
+* roles: `all`
+* description: github account from which all repositories will be downloaded
+
+### GENESIS_BRANCH
+* roles: `all`
+* description: github branch that store genesis file (aka genesis.json, spec.json, chain.json, ...)
+
+### GENESIS_NETWORK_NAME
+* roles: `all`
+* description: `NetworkName` as specified in genesis file
+
+### MOC_ADDRESS
+* roles: `all`
+* description: Master of Ceremony's account address
+* notes: Hex-encoded address, including `0x` prefix. For `moc` role it is used as mining key, for other nodes is used in other scripts.
+
+### MOC_KEYPASS
+* roles: `moc`
+* description: Master of Ceremony's account password
+
+### MOC_KEYFILE
+* roles: `moc`
+* description: Master of Ceremony's account keyfile
+
+### SCRIPTS_MOC_BRANCH
+* roles: `moc`
+* description: branch of https://github.com/poanetwork/poa-scripts-moc to use
+
+### SCRIPTS_VALIDATOR_BRANCH
+* roles: `validator`
+* description: branch of https://github.com/poanetwork/poa-scripts-validator to use
+
+### BLK_GAS_LIMIT
+* roles: `moc`, `validator`
+* description: block gas limit
+
+### NODE_PWD
+* roles: `validator`, `moc`
+* descrition: name of the file to store password
+
+### NODE_SOURCE_DEB
+* roles: `all`
+* description: url of the nodejs deb package to use, most importantly - version number
+
+### PARITY_BIN_LOC
+* roles: `all`
+* description: url of the parity binary file to use, most importantly - version number
+
+### bootnode_instance_type
+* roles: `bootnode`
+* description: AWS instance type
+
+### bootnode_instance_name
+* roles: `bootnode`
+* description: AWS instance name
+
+### bootnode_count_instances
+* roles: `bootnode`
+* description: number of instances to create
+
+### bootnode_security_group
+* roles: `bootnode`
+* description: security group name
+
+### bootnode_archive
+* roles: `bootnode`
+* values: `"on"`/`"off"`
+* description: should this node be created with additional parameters to work as archive
+
+### netstat_instance_type
+* roles: `netstats`
+* description: AWS instance type
+
+### netstat_instance_name
+* roles: `netstats`
+* description: AWS instance name
+
+### netstat_count_instances
+* roles: `netstats`
+* description: number of instances to create
+
+### netstat_security_group
+* roles: `netstats`
+* description: security group name
+
+### validator_instance_type
+* roles: `validator`
+* description: AWS instance type
+
+### validator_instance_name
+* roles: `validator`
+* description: AWS instance name
+
+### validator_count_instances
+* roles: `validator`
+* description: number of instances to create
+
+### validator_security_group
+* roles: `validator`
+* description: security group name
+
+### validator_archive
+* roles: `validator`
+* values: `"on"`/`"off"`
+* description: should this node be created with additional parameters to work as archive
+
+### moc_instance_type
+* roles: `moc`
+* description: AWS instance type
+
+### moc_instance_name
+* roles: `moc`
+* description: AWS instance name
+
+### moc_count_instances
+* roles: `moc`
+* description: number of instances to create
+
+### moc_security_group
+* roles: `moc`
+* description: security group name
+
+### moc_archive
+* roles: `moc`
+* possible values: `"on"`/`"off"`
+* description: should this node be created with additional parameters to work as archive
+
+### explorer_instance_type
+* roles: `explorer`
+* description: AWS instance type
+
+### explorer_instance_name
+* roles: `explorer`
+* description: AWS instance name
+
+### explorer_count_instances
+* roles: `explorer`
+* description: number of instances to create
+
+### explorer_security_group
+* roles: `explorer`
+* description: security group name
+
+### allow_bootnode_ssh
+* roles: `bootnode`
+* description: keep port 22 opened to allow ssh access
+
+### allow_bootnode_p2p
+* roles: `bootnode`
+* description: keep port 30303 opened to allow peer discovery
+
+### allow_bootnode_rpc
+* roles: `bootnode`
+* description: keep port 8545 opened to allow rpc on this port
+
+### associate_bootnode_elastic_ip
+* roles: `bootnode`
+* values: `true/false`
+* description: configure AWS elastic IP for this node
+
+### allow_explorer_ssh
+* roles: `bootnode`
+* description: keep port 22 opened to allow ssh access
+
+### allow_explorer_p2p
+* roles: `bootnode`
+* description: keep port 30303 opened to allow peer discovery
+
+### allow_explorer_http
+* roles: `bootnode`
+* description: keep port 3000 opened to allow http access on this port
+
+### allow_moc_ssh: true
+* roles: `bootnode`
+* description: keep port 22 opened to allow ssh access
+
+### allow_moc_p2p: true
+* roles: `bootnode`
+* description: keep port 30303 opened to allow peer discovery
+
+### allow_netstat_ssh: true
+* roles: `bootnode`
+* description: keep port 22 opened to allow ssh access
+
+### allow_netstat_http: true
+* roles: `bootnode`
+* description: keep port 3000 opened to allow http access on this port 
+
+### allow_validator_ssh: true
+* roles: `bootnode`
+* description: keep port 22 opened to allow ssh access
+
+### allow_validator_p2p: true
+* roles: `bootnode`
+* description: keep port 30303 opened to allow peer discovery
+
+### associate_validator_elastic_ip: false
+* roles: `bootnode`
+* description: configure AWS elastic IP for this node
+
+
+## ABC list
+* [access_key](#access_key)
+* [allow_bootnode_p2p](#allow_bootnode_p2p)
+* [allow_bootnode_rpc](#allow_bootnode_rpc)
+* [allow_bootnode_ssh](#allow_bootnode_ssh)
+* [allow_explorer_http](#allow_explorer_http)
+* [allow_explorer_p2p](#allow_explorer_p2p)
+* [allow_explorer_ssh](#allow_explorer_ssh)
+* [allow_moc_p2p: true](#allow_moc_p2p:-true)
+* [allow_moc_ssh: true](#allow_moc_ssh:-true)
+* [allow_netstat_http: true](#allow_netstat_http:-true)
+* [allow_netstat_ssh: true](#allow_netstat_ssh:-true)
+* [allow_validator_p2p: true](#allow_validator_p2p:-true)
+* [allow_validator_ssh: true](#allow_validator_ssh:-true)
+* [associate_bootnode_elastic_ip](#associate_bootnode_elastic_ip)
+* [associate_validator_elastic_ip: false](#associate_validator_elastic_ip:-false)
+* [awskeypair_name](#awskeypair_name)
+* [BLK_GAS_LIMIT](#blk_gas_limit)
+* [bootnode_archive](#bootnode_archive)
+* [bootnode_count_instances](#bootnode_count_instances)
+* [bootnode_instance_name](#bootnode_instance_name)
+* [bootnode_instance_type](#bootnode_instance_type)
+* [bootnode_security_group](#bootnode_security_group)
+* [explorer_count_instances](#explorer_count_instances)
+* [explorer_instance_name](#explorer_instance_name)
+* [explorer_instance_type](#explorer_instance_type)
+* [explorer_security_group](#explorer_security_group)
+* [GENESIS_BRANCH](#genesis_branch)
+* [GENESIS_NETWORK_NAME](#genesis_network_name)
+* [image](#image)
+* [MAIN_REPO_FETCH](#main_repo_fetch)
+* [MINING_ADDRESS](#mining_address)
+* [MINING_KEYFILE](#mining_keyfile)
+* [MINING_KEYPASS](#mining_keypass)
+* [MOC_ADDRESS](#moc_address)
+* [moc_archive](#moc_archive)
+* [moc_count_instances](#moc_count_instances)
+* [moc_instance_name](#moc_instance_name)
+* [moc_instance_type](#moc_instance_type)
+* [MOC_KEYFILE](#moc_keyfile)
+* [MOC_KEYPASS](#moc_keypass)
+* [moc_security_group](#moc_security_group)
+* [netstat_count_instances](#netstat_count_instances)
+* [netstat_instance_name](#netstat_instance_name)
+* [netstat_instance_type](#netstat_instance_type)
+* [netstat_security_group](#netstat_security_group)
+* [NETSTATS_SECRET](#netstats_secret)
+* [NETSTATS_SERVER](#netstats_server)
+* [NODE_ADMIN_EMAIL](#node_admin_email)
+* [NODE_FULLNAME](#node_fullname)
+* [NODE_PWD](#node_pwd)
+* [NODE_SOURCE_DEB](#node_source_deb)
+* [PARITY_BIN_LOC](#parity_bin_loc)
+* [region](#region)
+* [SCRIPTS_MOC_BRANCH](#scripts_moc_branch)
+* [SCRIPTS_VALIDATOR_BRANCH](#scripts_validator_branch)
+* [secret_key](#secret_key)
+* [validator_archive](#validator_archive)
+* [validator_count_instances](#validator_count_instances)
+* [validator_instance_name](#validator_instance_name)
+* [validator_instance_type](#validator_instance_type)
+* [validator_security_group](#validator_security_group)
+* [vpc_subnet_id](#vpc_subnet_id)
+
+## Grouped by roles
 * all
-  - [access_key](./Playbook-options-ALL#access_key)
-  - [awskeypair_name](./Playbook-options-ALL#awskeypair_name)
-  - [GENESIS_BRANCH](./Playbook-options-ALL#genesis_branch)
-  - [GENESIS_NETWORK_NAME](./Playbook-options-ALL#genesis_network_name)
-  - [image](./Playbook-options-ALL#image)
-  - [MAIN_REPO_FETCH](./Playbook-options-ALL#main_repo_fetch)
-  - [MOC_ADDRESS](./Playbook-options-ALL#moc_address)
-  - [NODE_SOURCE_DEB](./Playbook-options-ALL#node_source_deb)
-  - [PARITY_BIN_LOC](./Playbook-options-ALL#parity_bin_loc)
-  - [region](./Playbook-options-ALL#region)
-  - [secret_key](./Playbook-options-ALL#secret_key)
-  - [vpc_subnet_id](./Playbook-options-ALL#vpc_subnet_id)
+  - [access_key](#access_key)
+  - [awskeypair_name](#awskeypair_name)
+  - [GENESIS_BRANCH](#genesis_branch)
+  - [GENESIS_NETWORK_NAME](#genesis_network_name)
+  - [image](#image)
+  - [MAIN_REPO_FETCH](#main_repo_fetch)
+  - [MOC_ADDRESS](#moc_address)
+  - [NODE_SOURCE_DEB](#node_source_deb)
+  - [PARITY_BIN_LOC](#parity_bin_loc)
+  - [region](#region)
+  - [secret_key](#secret_key)
+  - [vpc_subnet_id](#vpc_subnet_id)
 * bootnode
-  - [allow_bootnode_p2p](./Playbook-options-ALL#allow_bootnode_p2p)
-  - [allow_bootnode_rpc](./Playbook-options-ALL#allow_bootnode_rpc)
-  - [allow_bootnode_ssh](./Playbook-options-ALL#allow_bootnode_ssh)
-  - [allow_explorer_http](./Playbook-options-ALL#allow_explorer_http)
-  - [allow_explorer_p2p](./Playbook-options-ALL#allow_explorer_p2p)
-  - [allow_explorer_ssh](./Playbook-options-ALL#allow_explorer_ssh)
-  - [allow_moc_p2p: true](./Playbook-options-ALL#allow_moc_p2p:-true)
-  - [allow_moc_ssh: true](./Playbook-options-ALL#allow_moc_ssh:-true)
-  - [allow_netstat_http: true](./Playbook-options-ALL#allow_netstat_http:-true)
-  - [allow_netstat_ssh: true](./Playbook-options-ALL#allow_netstat_ssh:-true)
-  - [allow_validator_p2p: true](./Playbook-options-ALL#allow_validator_p2p:-true)
-  - [allow_validator_ssh: true](./Playbook-options-ALL#allow_validator_ssh:-true)
-  - [associate_bootnode_elastic_ip](./Playbook-options-ALL#associate_bootnode_elastic_ip)
-  - [associate_validator_elastic_ip: false](./Playbook-options-ALL#associate_validator_elastic_ip:-false)
-  - [bootnode_archive](./Playbook-options-ALL#bootnode_archive)
-  - [bootnode_count_instances](./Playbook-options-ALL#bootnode_count_instances)
-  - [bootnode_instance_name](./Playbook-options-ALL#bootnode_instance_name)
-  - [bootnode_instance_type](./Playbook-options-ALL#bootnode_instance_type)
-  - [bootnode_security_group](./Playbook-options-ALL#bootnode_security_group)
-  - [NETSTATS_SECRET](./Playbook-options-ALL#netstats_secret)
-  - [NETSTATS_SERVER](./Playbook-options-ALL#netstats_server)
-  - [NODE_ADMIN_EMAIL](./Playbook-options-ALL#node_admin_email)
-  - [NODE_FULLNAME](./Playbook-options-ALL#node_fullname)
+  - [allow_bootnode_p2p](#allow_bootnode_p2p)
+  - [allow_bootnode_rpc](#allow_bootnode_rpc)
+  - [allow_bootnode_ssh](#allow_bootnode_ssh)
+  - [allow_explorer_http](#allow_explorer_http)
+  - [allow_explorer_p2p](#allow_explorer_p2p)
+  - [allow_explorer_ssh](#allow_explorer_ssh)
+  - [allow_moc_p2p: true](#allow_moc_p2p:-true)
+  - [allow_moc_ssh: true](#allow_moc_ssh:-true)
+  - [allow_netstat_http: true](#allow_netstat_http:-true)
+  - [allow_netstat_ssh: true](#allow_netstat_ssh:-true)
+  - [allow_validator_p2p: true](#allow_validator_p2p:-true)
+  - [allow_validator_ssh: true](#allow_validator_ssh:-true)
+  - [associate_bootnode_elastic_ip](#associate_bootnode_elastic_ip)
+  - [associate_validator_elastic_ip: false](#associate_validator_elastic_ip:-false)
+  - [bootnode_archive](#bootnode_archive)
+  - [bootnode_count_instances](#bootnode_count_instances)
+  - [bootnode_instance_name](#bootnode_instance_name)
+  - [bootnode_instance_type](#bootnode_instance_type)
+  - [bootnode_security_group](#bootnode_security_group)
+  - [NETSTATS_SECRET](#netstats_secret)
+  - [NETSTATS_SERVER](#netstats_server)
+  - [NODE_ADMIN_EMAIL](#node_admin_email)
+  - [NODE_FULLNAME](#node_fullname)
 * explorer
-  - [explorer_count_instances](./Playbook-options-ALL#explorer_count_instances)
-  - [explorer_instance_name](./Playbook-options-ALL#explorer_instance_name)
-  - [explorer_instance_type](./Playbook-options-ALL#explorer_instance_type)
-  - [explorer_security_group](./Playbook-options-ALL#explorer_security_group)
+  - [explorer_count_instances](#explorer_count_instances)
+  - [explorer_instance_name](#explorer_instance_name)
+  - [explorer_instance_type](#explorer_instance_type)
+  - [explorer_security_group](#explorer_security_group)
 * moc
-  - [BLK_GAS_LIMIT](./Playbook-options-ALL#blk_gas_limit)
-  - [moc_archive](./Playbook-options-ALL#moc_archive)
-  - [moc_count_instances](./Playbook-options-ALL#moc_count_instances)
-  - [moc_instance_name](./Playbook-options-ALL#moc_instance_name)
-  - [moc_instance_type](./Playbook-options-ALL#moc_instance_type)
-  - [MOC_KEYFILE](./Playbook-options-ALL#moc_keyfile)
-  - [MOC_KEYPASS](./Playbook-options-ALL#moc_keypass)
-  - [moc_security_group](./Playbook-options-ALL#moc_security_group)
-  - [NETSTATS_SECRET](./Playbook-options-ALL#netstats_secret)
-  - [NETSTATS_SERVER](./Playbook-options-ALL#netstats_server)
-  - [NODE_ADMIN_EMAIL](./Playbook-options-ALL#node_admin_email)
-  - [NODE_FULLNAME](./Playbook-options-ALL#node_fullname)
-  - [NODE_PWD](./Playbook-options-ALL#node_pwd)
-  - [SCRIPTS_MOC_BRANCH](./Playbook-options-ALL#scripts_moc_branch)
+  - [BLK_GAS_LIMIT](#blk_gas_limit)
+  - [moc_archive](#moc_archive)
+  - [moc_count_instances](#moc_count_instances)
+  - [moc_instance_name](#moc_instance_name)
+  - [moc_instance_type](#moc_instance_type)
+  - [MOC_KEYFILE](#moc_keyfile)
+  - [MOC_KEYPASS](#moc_keypass)
+  - [moc_security_group](#moc_security_group)
+  - [NETSTATS_SECRET](#netstats_secret)
+  - [NETSTATS_SERVER](#netstats_server)
+  - [NODE_ADMIN_EMAIL](#node_admin_email)
+  - [NODE_FULLNAME](#node_fullname)
+  - [NODE_PWD](#node_pwd)
+  - [SCRIPTS_MOC_BRANCH](#scripts_moc_branch)
 * netstats
-  - [netstat_count_instances](./Playbook-options-ALL#netstat_count_instances)
-  - [netstat_instance_name](./Playbook-options-ALL#netstat_instance_name)
-  - [netstat_instance_type](./Playbook-options-ALL#netstat_instance_type)
-  - [netstat_security_group](./Playbook-options-ALL#netstat_security_group)
-  - [NETSTATS_SECRET](./Playbook-options-ALL#netstats_secret)
+  - [netstat_count_instances](#netstat_count_instances)
+  - [netstat_instance_name](#netstat_instance_name)
+  - [netstat_instance_type](#netstat_instance_type)
+  - [netstat_security_group](#netstat_security_group)
+  - [NETSTATS_SECRET](#netstats_secret)
 * validator
-  - [BLK_GAS_LIMIT](./Playbook-options-ALL#blk_gas_limit)
-  - [MINING_ADDRESS](./Playbook-options-ALL#mining_address)
-  - [MINING_KEYFILE](./Playbook-options-ALL#mining_keyfile)
-  - [MINING_KEYPASS](./Playbook-options-ALL#mining_keypass)
-  - [NETSTATS_SECRET](./Playbook-options-ALL#netstats_secret)
-  - [NETSTATS_SERVER](./Playbook-options-ALL#netstats_server)
-  - [NODE_ADMIN_EMAIL](./Playbook-options-ALL#node_admin_email)
-  - [NODE_FULLNAME](./Playbook-options-ALL#node_fullname)
-  - [NODE_PWD](./Playbook-options-ALL#node_pwd)
-  - [SCRIPTS_VALIDATOR_BRANCH](./Playbook-options-ALL#scripts_validator_branch)
-  - [validator_archive](./Playbook-options-ALL#validator_archive)
-  - [validator_count_instances](./Playbook-options-ALL#validator_count_instances)
-  - [validator_instance_name](./Playbook-options-ALL#validator_instance_name)
-  - [validator_instance_type](./Playbook-options-ALL#validator_instance_type)
-  - [validator_security_group](./Playbook-options-ALL#validator_security_group)
+  - [BLK_GAS_LIMIT](#blk_gas_limit)
+  - [MINING_ADDRESS](#mining_address)
+  - [MINING_KEYFILE](#mining_keyfile)
+  - [MINING_KEYPASS](#mining_keypass)
+  - [NETSTATS_SECRET](#netstats_secret)
+  - [NETSTATS_SERVER](#netstats_server)
+  - [NODE_ADMIN_EMAIL](#node_admin_email)
+  - [NODE_FULLNAME](#node_fullname)
+  - [NODE_PWD](#node_pwd)
+  - [SCRIPTS_VALIDATOR_BRANCH](#scripts_validator_branch)
+  - [validator_archive](#validator_archive)
+  - [validator_count_instances](#validator_count_instances)
+  - [validator_instance_name](#validator_instance_name)
+  - [validator_instance_type](#validator_instance_type)
+  - [validator_security_group](#validator_security_group)

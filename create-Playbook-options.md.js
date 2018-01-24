@@ -120,23 +120,32 @@ function ci_sort(sa) {
 console.debug('BEGIN output content');
 // ----> Table of contents
 outfile_content.push(`# Table of contents`);
-outfile_content.push(`* ${ml('All options at once (unsorted)', RAWFILE_NAME.substr(0,RAWFILE_NAME.length-3))}`);
+outfile_content.push(`* ${ml('All options at once')}`);
 outfile_content.push(`* ${al('ABC list')}`);
 outfile_content.push(`* ${al('Grouped by roles')}`);
 outfile_content.push('');
 
+// ----> All options at once
+console.debug('all-options-at-once...');
+outfile_content.push(`## All options at once`);
+var options_names = ci_sort(Object.keys(options));
+for (let ln = 0; ln < rawfile_lines.length; ln++) {
+    outfile_content.push(rawfile_lines[ln]);
+}
+outfile_content.push('');
+
 // ----> ABC list
 console.debug('abc-list...');
-outfile_content.push(`### ABC list`);
+outfile_content.push(`## ABC list`);
 var options_names = ci_sort(Object.keys(options));
 for (let name of options_names) {
-    outfile_content.push(`* ${al(name, RAWFILE_NAME)}`);
+    outfile_content.push(`* ${al(name)}`);
 }
 outfile_content.push('');
 
 // ----> Grouped by roles
 console.debug('grouped-by-roles...');
-outfile_content.push(`### Grouped by roles`);
+outfile_content.push(`## Grouped by roles`);
 var roles = {};
 for (let name in options) {
     let option = options[name];
@@ -152,7 +161,7 @@ for (let role of roles_names) {
     outfile_content.push(`* ${role}`);
     let options_names = ci_sort(roles[role]);
     for (let name of options_names) {
-        outfile_content.push(`  - ${al(name, RAWFILE_NAME)}`);
+        outfile_content.push(`  - ${al(name)}`);
     }
 }
 outfile_content.push('');
