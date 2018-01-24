@@ -1,5 +1,5 @@
 # Table of contents
-* [All options at once](undefined)
+* [All options at once](#all-options-at-once)
 * [ABC list](#abc-list)
 * [Grouped by roles](#grouped-by-roles)
 

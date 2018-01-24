@@ -120,7 +120,7 @@ function ci_sort(sa) {
 console.debug('BEGIN output content');
 // ----> Table of contents
 outfile_content.push(`# Table of contents`);
-outfile_content.push(`* ${ml('All options at once')}`);
+outfile_content.push(`* ${al('All options at once')}`);
 outfile_content.push(`* ${al('ABC list')}`);
 outfile_content.push(`* ${al('Grouped by roles')}`);
 outfile_content.push('');
