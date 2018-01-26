@@ -1,8 +1,14 @@
 ### What are AWS access keys, how can I configure ut?
 Before start, you need get AWS access key, please read the instruction:  http://docs.aws.amazon.com/general/latest/gr/managing-aws-access-keys.html
 
-### Where do I find vpc_subnet_id?
-You can use aws cli to get the variable (https://aws.amazon.com/cli/). Run: aws ec2 describe-subnets and find "AvailabilityZone". with the related `"SubnetId": "subnet-XXXXXX"`
+### What are VPCs and subnets? Where do I find vpc_subnet_id?
+Please refer to this guide that explains what are vpcs and subnets: https://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_Subnets.html
+
+You can use aws cli to get the list of available subnets:
+```
+aws ec2 describe-subnets
+```
+and find "AvailabilityZone" with the related `"SubnetId": "subnet-XXXXXX"`
 
 ### How to add ssh key pair?
 Please see: http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
@@ -41,12 +47,14 @@ ansible-playbook -i hosts site.yml
 ansible-playbooks must pass all steps w/o errors. This means that everything has completed as expected.
 
 ### How is validator's node secured? What are security guidelines here?
-1. Please make sure you have a strong password for ssh keypair that you use to access validator's node.
+1. Please make sure you have a strong password for ssh keypair that you use to access validator's node
+
 2. On the `core` network it is recommended to close external access to validator node by setting
 ```
 allow_p2p: false
 ```
-in `group_vars/all` file.
+in `group_vars/all` file
+
 3. You can also close access to 22 port (ssh access) by setting
 ```
 allow_ssh: false
