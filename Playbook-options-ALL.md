@@ -108,6 +108,18 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 * roles: `all`
 * description: url of the parity binary file to use, most importantly - version number
 
+### PARITY_BIN_MD5
+* roles: `all`
+* description: md5 checksum of parity binary
+
+### ORCHESTRATOR_BIN_LOC
+* roles: `all`
+* description: url of the parity-orchestrator binary file to use
+
+### ORCHESTRATOR_BIN_MD5
+* roles: `all`
+* description: md5 checksum of the parity-orchestrator binary
+
 ### bootnode_instance_type
 * roles: `bootnode`
 * description: AWS instance type
@@ -128,6 +140,11 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 * roles: `bootnode`
 * values: `"on"`/`"off"`
 * description: should this node be created with additional parameters to work as archive
+
+### bootnode_orchestrator
+* roles: `bootnode`
+* values: `"on"`/`"off"`
+* description: should parity-orchestrator be installed on this node and parity configured to use whisper
 
 ### netstat_instance_type
 * roles: `netstats`
@@ -259,3 +276,4 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 ### associate_validator_elastic_ip
 * roles: `bootnode`
 * description: configure AWS elastic IP for this node
+ 

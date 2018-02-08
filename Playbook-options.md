@@ -114,6 +114,18 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 * roles: `all`
 * description: url of the parity binary file to use, most importantly - version number
 
+### PARITY_BIN_MD5
+* roles: `all`
+* description: md5 checksum of parity binary
+
+### ORCHESTRATOR_BIN_LOC
+* roles: `all`
+* description: url of the parity-orchestrator binary file to use
+
+### ORCHESTRATOR_BIN_MD5
+* roles: `all`
+* description: md5 checksum of the parity-orchestrator binary
+
 ### bootnode_instance_type
 * roles: `bootnode`
 * description: AWS instance type
@@ -134,6 +146,11 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 * roles: `bootnode`
 * values: `"on"`/`"off"`
 * description: should this node be created with additional parameters to work as archive
+
+### bootnode_orchestrator
+* roles: `bootnode`
+* values: `"on"`/`"off"`
+* description: should parity-orchestrator be installed on this node and parity configured to use whisper
 
 ### netstat_instance_type
 * roles: `netstats`
@@ -265,6 +282,7 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 ### associate_validator_elastic_ip
 * roles: `bootnode`
 * description: configure AWS elastic IP for this node
+ 
 
 
 ## ABC list
@@ -289,6 +307,7 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 * [bootnode_count_instances](#bootnode_count_instances)
 * [bootnode_instance_name](#bootnode_instance_name)
 * [bootnode_instance_type](#bootnode_instance_type)
+* [bootnode_orchestrator](#bootnode_orchestrator)
 * [bootnode_security_group](#bootnode_security_group)
 * [explorer_count_instances](#explorer_count_instances)
 * [explorer_instance_name](#explorer_instance_name)
@@ -319,7 +338,10 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 * [NODE_FULLNAME](#node_fullname)
 * [NODE_PWD](#node_pwd)
 * [NODE_SOURCE_DEB](#node_source_deb)
+* [ORCHESTRATOR_BIN_LOC](#orchestrator_bin_loc)
+* [ORCHESTRATOR_BIN_MD5](#orchestrator_bin_md5)
 * [PARITY_BIN_LOC](#parity_bin_loc)
+* [PARITY_BIN_MD5](#parity_bin_md5)
 * [region](#region)
 * [SCRIPTS_MOC_BRANCH](#scripts_moc_branch)
 * [SCRIPTS_VALIDATOR_BRANCH](#scripts_validator_branch)
@@ -341,7 +363,10 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
   - [MAIN_REPO_FETCH](#main_repo_fetch)
   - [MOC_ADDRESS](#moc_address)
   - [NODE_SOURCE_DEB](#node_source_deb)
+  - [ORCHESTRATOR_BIN_LOC](#orchestrator_bin_loc)
+  - [ORCHESTRATOR_BIN_MD5](#orchestrator_bin_md5)
   - [PARITY_BIN_LOC](#parity_bin_loc)
+  - [PARITY_BIN_MD5](#parity_bin_md5)
   - [region](#region)
   - [secret_key](#secret_key)
   - [vpc_subnet_id](#vpc_subnet_id)
@@ -364,6 +389,7 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
   - [bootnode_count_instances](#bootnode_count_instances)
   - [bootnode_instance_name](#bootnode_instance_name)
   - [bootnode_instance_type](#bootnode_instance_type)
+  - [bootnode_orchestrator](#bootnode_orchestrator)
   - [bootnode_security_group](#bootnode_security_group)
   - [NETSTATS_SECRET](#netstats_secret)
   - [NETSTATS_SERVER](#netstats_server)
