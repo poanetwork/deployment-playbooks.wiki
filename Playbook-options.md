@@ -114,17 +114,17 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 * roles: `all`
 * description: url of the parity binary file to use, most importantly - version number
 
-### PARITY_BIN_MD5
+### PARITY_BIN_SHA256
 * roles: `all`
-* description: md5 checksum of parity binary
+* description: sha256 checksum of parity binary
 
 ### ORCHESTRATOR_BIN_LOC
 * roles: `all`
 * description: url of the parity-orchestrator binary file to use
 
-### ORCHESTRATOR_BIN_MD5
+### ORCHESTRATOR_BIN_SHA256
 * roles: `all`
-* description: md5 checksum of the parity-orchestrator binary
+* description: sha256 checksum of the parity-orchestrator binary
 
 ### bootnode_instance_type
 * roles: `bootnode`
@@ -339,9 +339,9 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 * [NODE_PWD](#node_pwd)
 * [NODE_SOURCE_DEB](#node_source_deb)
 * [ORCHESTRATOR_BIN_LOC](#orchestrator_bin_loc)
-* [ORCHESTRATOR_BIN_MD5](#orchestrator_bin_md5)
+* [ORCHESTRATOR_BIN_SHA256](#orchestrator_bin_sha256)
 * [PARITY_BIN_LOC](#parity_bin_loc)
-* [PARITY_BIN_MD5](#parity_bin_md5)
+* [PARITY_BIN_SHA256](#parity_bin_sha256)
 * [region](#region)
 * [SCRIPTS_MOC_BRANCH](#scripts_moc_branch)
 * [SCRIPTS_VALIDATOR_BRANCH](#scripts_validator_branch)
@@ -364,9 +364,9 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
   - [MOC_ADDRESS](#moc_address)
   - [NODE_SOURCE_DEB](#node_source_deb)
   - [ORCHESTRATOR_BIN_LOC](#orchestrator_bin_loc)
-  - [ORCHESTRATOR_BIN_MD5](#orchestrator_bin_md5)
+  - [ORCHESTRATOR_BIN_SHA256](#orchestrator_bin_sha256)
   - [PARITY_BIN_LOC](#parity_bin_loc)
-  - [PARITY_BIN_MD5](#parity_bin_md5)
+  - [PARITY_BIN_SHA256](#parity_bin_sha256)
   - [region](#region)
   - [secret_key](#secret_key)
   - [vpc_subnet_id](#vpc_subnet_id)

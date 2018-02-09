@@ -108,17 +108,17 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 * roles: `all`
 * description: url of the parity binary file to use, most importantly - version number
 
-### PARITY_BIN_MD5
+### PARITY_BIN_SHA256
 * roles: `all`
-* description: md5 checksum of parity binary
+* description: sha256 checksum of parity binary
 
 ### ORCHESTRATOR_BIN_LOC
 * roles: `all`
 * description: url of the parity-orchestrator binary file to use
 
-### ORCHESTRATOR_BIN_MD5
+### ORCHESTRATOR_BIN_SHA256
 * roles: `all`
-* description: md5 checksum of the parity-orchestrator binary
+* description: sha256 checksum of the parity-orchestrator binary
 
 ### bootnode_instance_type
 * roles: `bootnode`
