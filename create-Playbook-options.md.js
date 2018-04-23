@@ -19,11 +19,18 @@ const OPTION_VALUES = {
             console.debug(`in role, initial v == ${v}`);
             v = v.trim();
             if (v[0] === '`' && v[v.length-1] === '`')
-                v = v.substr(1, v.length-2);
-
+                v = v.substr(1, v.length-2).trim();
             console.debug(`in role, final v == ${v}`);
             return v;
         });
+    },
+    scope: (raw_value) => {
+        console.debug(`in scope, raw_value == ${raw_value}`);
+        var v = raw_value.trim()
+        if (v[0] == '`' && v[v.length-1] == '`')
+            v = v.substr(1,v.length-2).trim();
+        console.debug(`in scope, final v == ${v}`);
+        return v;
     },
 };
 const OPTION_PROPERTIES = Object.keys(OPTION_VALUES);
@@ -123,6 +130,7 @@ outfile_content.push(`# Table of contents`);
 outfile_content.push(`* ${al('All options at once')}`);
 outfile_content.push(`* ${al('ABC list')}`);
 outfile_content.push(`* ${al('Grouped by roles')}`);
+outfile_content.push(`* ${al('Grouped by scope')}`);
 outfile_content.push('');
 
 // ----> All options at once
@@ -160,6 +168,29 @@ var roles_names = ci_sort(Object.keys(roles));
 for (let role of roles_names) {
     outfile_content.push(`* ${role}`);
     let options_names = ci_sort(roles[role]);
+    for (let name of options_names) {
+        outfile_content.push(`  - ${al(name)}`);
+    }
+}
+outfile_content.push('');
+
+// ----> Grouped by scope
+console.debug('grouped-by-scope...');
+outfile_content.push(`## Grouped by scope`);
+var scopes = {};
+for (let name in options) {
+    let option = options[name];
+    console.debug(`grouped-by-scope, option == ${JSON.stringify(option)}`);
+    let scope = option.scope;
+    scopes[scope] = scopes[scope] || [];
+    scopes[scope].push(option.name);
+}
+
+console.debug('grouped-by-scope, scopes = ' + JSON.stringify(scopes));
+var scope_names = ci_sort(Object.keys(scopes));
+for (let scope of scope_names) {
+    outfile_content.push(`* ${scope}`);
+    let options_names = ci_sort(scopes[scope]);
     for (let name of options_names) {
         outfile_content.push(`  - ${al(name)}`);
     }
