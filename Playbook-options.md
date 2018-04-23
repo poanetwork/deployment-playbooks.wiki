@@ -301,52 +301,52 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 * description: configure AWS elastic IP for this node
 
 ### allow_explorer_ssh
-* roles: `bootnode`
+* roles: `explorer`
 * scope: `instance`
 * description: keep port 22 opened to allow ssh access
 
 ### allow_explorer_p2p
-* roles: `bootnode`
+* roles: `explorer`
 * scope: `instance`
 * description: keep port 30303 opened to allow peer discovery
 
 ### allow_explorer_http
-* roles: `bootnode`
+* roles: `explorer`
 * scope: `instance`
 * description: keep port 3000 opened to allow http access on this port
 
 ### allow_moc_ssh
-* roles: `bootnode`
+* roles: `moc`
 * scope: `instance`
 * description: keep port 22 opened to allow ssh access
 
 ### allow_moc_p2p
-* roles: `bootnode`
+* roles: `moc`
 * scope: `instance`
 * description: keep port 30303 opened to allow peer discovery
 
 ### allow_netstat_ssh
-* roles: `bootnode`
+* roles: `netstat`
 * scope: `instance`
 * description: keep port 22 opened to allow ssh access
 
 ### allow_netstat_http
-* roles: `bootnode`
+* roles: `netstat`
 * scope: `instance`
 * description: keep port 3000 opened to allow http access on this port 
 
 ### allow_validator_ssh
-* roles: `bootnode`
+* roles: `validator`
 * scope: `instance`
 * description: keep port 22 opened to allow ssh access
 
 ### allow_validator_p2p
-* roles: `bootnode`
+* roles: `validator`
 * scope: `instance`
 * description: keep port 30303 opened to allow peer discovery
 
 ### associate_validator_elastic_ip
-* roles: `bootnode`
+* roles: `validator`
 * scope: `instance`
 * description: configure AWS elastic IP for this node
  
@@ -441,17 +441,7 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
   - [allow_bootnode_p2p](#allow_bootnode_p2p)
   - [allow_bootnode_rpc](#allow_bootnode_rpc)
   - [allow_bootnode_ssh](#allow_bootnode_ssh)
-  - [allow_explorer_http](#allow_explorer_http)
-  - [allow_explorer_p2p](#allow_explorer_p2p)
-  - [allow_explorer_ssh](#allow_explorer_ssh)
-  - [allow_moc_p2p](#allow_moc_p2p)
-  - [allow_moc_ssh](#allow_moc_ssh)
-  - [allow_netstat_http](#allow_netstat_http)
-  - [allow_netstat_ssh](#allow_netstat_ssh)
-  - [allow_validator_p2p](#allow_validator_p2p)
-  - [allow_validator_ssh](#allow_validator_ssh)
   - [associate_bootnode_elastic_ip](#associate_bootnode_elastic_ip)
-  - [associate_validator_elastic_ip](#associate_validator_elastic_ip)
   - [bootnode_archive](#bootnode_archive)
   - [bootnode_count_instances](#bootnode_count_instances)
   - [bootnode_instance_name](#bootnode_instance_name)
@@ -463,11 +453,16 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
   - [NODE_ADMIN_EMAIL](#node_admin_email)
   - [NODE_FULLNAME](#node_fullname)
 * explorer
+  - [allow_explorer_http](#allow_explorer_http)
+  - [allow_explorer_p2p](#allow_explorer_p2p)
+  - [allow_explorer_ssh](#allow_explorer_ssh)
   - [explorer_count_instances](#explorer_count_instances)
   - [explorer_instance_name](#explorer_instance_name)
   - [explorer_instance_type](#explorer_instance_type)
   - [explorer_security_group](#explorer_security_group)
 * moc
+  - [allow_moc_p2p](#allow_moc_p2p)
+  - [allow_moc_ssh](#allow_moc_ssh)
   - [BLK_GAS_LIMIT](#blk_gas_limit)
   - [moc_archive](#moc_archive)
   - [moc_count_instances](#moc_count_instances)
@@ -482,6 +477,9 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
   - [NODE_FULLNAME](#node_fullname)
   - [NODE_PWD](#node_pwd)
   - [SCRIPTS_MOC_BRANCH](#scripts_moc_branch)
+* netstat
+  - [allow_netstat_http](#allow_netstat_http)
+  - [allow_netstat_ssh](#allow_netstat_ssh)
 * netstats
   - [netstat_count_instances](#netstat_count_instances)
   - [netstat_instance_name](#netstat_instance_name)
@@ -489,6 +487,9 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
   - [netstat_security_group](#netstat_security_group)
   - [NETSTATS_SECRET](#netstats_secret)
 * validator
+  - [allow_validator_p2p](#allow_validator_p2p)
+  - [allow_validator_ssh](#allow_validator_ssh)
+  - [associate_validator_elastic_ip](#associate_validator_elastic_ip)
   - [BLK_GAS_LIMIT](#blk_gas_limit)
   - [MINING_ADDRESS](#mining_address)
   - [MINING_KEYFILE](#mining_keyfile)

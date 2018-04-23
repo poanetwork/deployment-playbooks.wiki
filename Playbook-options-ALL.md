@@ -294,52 +294,52 @@ should select `Version: 16.04 LTS`, `Instance-type: hvm:ebs-ssd`
 * description: configure AWS elastic IP for this node
 
 ### allow_explorer_ssh
-* roles: `bootnode`
+* roles: `explorer`
 * scope: `instance`
 * description: keep port 22 opened to allow ssh access
 
 ### allow_explorer_p2p
-* roles: `bootnode`
+* roles: `explorer`
 * scope: `instance`
 * description: keep port 30303 opened to allow peer discovery
 
 ### allow_explorer_http
-* roles: `bootnode`
+* roles: `explorer`
 * scope: `instance`
 * description: keep port 3000 opened to allow http access on this port
 
 ### allow_moc_ssh
-* roles: `bootnode`
+* roles: `moc`
 * scope: `instance`
 * description: keep port 22 opened to allow ssh access
 
 ### allow_moc_p2p
-* roles: `bootnode`
+* roles: `moc`
 * scope: `instance`
 * description: keep port 30303 opened to allow peer discovery
 
 ### allow_netstat_ssh
-* roles: `bootnode`
+* roles: `netstat`
 * scope: `instance`
 * description: keep port 22 opened to allow ssh access
 
 ### allow_netstat_http
-* roles: `bootnode`
+* roles: `netstat`
 * scope: `instance`
 * description: keep port 3000 opened to allow http access on this port 
 
 ### allow_validator_ssh
-* roles: `bootnode`
+* roles: `validator`
 * scope: `instance`
 * description: keep port 22 opened to allow ssh access
 
 ### allow_validator_p2p
-* roles: `bootnode`
+* roles: `validator`
 * scope: `instance`
 * description: keep port 30303 opened to allow peer discovery
 
 ### associate_validator_elastic_ip
-* roles: `bootnode`
+* roles: `validator`
 * scope: `instance`
 * description: configure AWS elastic IP for this node
  
